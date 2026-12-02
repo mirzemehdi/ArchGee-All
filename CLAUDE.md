@@ -834,6 +834,18 @@ Custom CSS in `resources/css/styles.css` under `article.blog-post`:
 | `resources/views/components/blog/post.blade.php` | Blog post detail template |
 | `resources/views/components/blog/post-card.blade.php` | Blog listing card template |
 
+## Newsletter Signup (own DB, double opt-in)
+
+Collect-only for now: no sending platform chosen yet. ArchGee's DB is the source of truth; sync to beehiiv/Kit/etc. later.
+
+- **Table** `newsletter_subscribers`: email (unique, lowercased), `interest` (`NewsletterInterest` enum: ai_prompts / salaries / jobs / general — inferred from the source post slug/category), country (GeoLocationService at signup), `source_blog_post_id`, `source_url`, `confirmation_token_hash` (sha256, single-use, 7-day TTL), `confirmed_at`, `unsubscribed_at`, `consent_ip`, `consent_at`.
+- **Sendable list** = `NewsletterSubscriber::active()` (confirmed + not unsubscribed). Every future send MUST include `NewsletterService::unsubscribeUrl()` (permanent signed URL).
+- **Form**: Livewire `newsletter.signup-form` on every blog post — `inline` variant injected before the first `<h2>` of the body (via `inlineCta` slot on `x-blog.post`) and `banner` variant at the end. Copy per interest from `NewsletterInterest::heading()/pitch()`. Honeypot field `website`, 5 attempts/IP/hour, same response for new/pending/confirmed emails. Fires PostHog `newsletter_signup` {interest, placement}.
+- **Flow**: `NewsletterService::subscribe()` → `NewsletterConfirmationMail` (queued) → `GET /newsletter/confirm/{token}` → `newsletter/status` view. Unsubscribe: `GET /newsletter/unsubscribe/{subscriber}` (signed).
+- **Admin**: Filament `Blog → Newsletter Subscribers` (badge = active count), status/interest filters, header action "Export confirmed (CSV)".
+- **Privacy policy** has a Newsletter section (stored fields, no selling, list may transfer with a sale of ArchGee).
+- **Local gotcha**: with `QUEUE_CONNECTION=sync` Debugbar throws `Failed stopping measure 'mailNNN'` on send — dev-only (Debugbar is `require-dev`, prod builds `--no-dev`).
+
 ## Medium Cross-Posting (semi-automated)
 
 Drip-fed daily reminder system for cross-posting ArchGee blog posts to Medium while preserving SEO via canonical URLs.
