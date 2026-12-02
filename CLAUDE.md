@@ -514,6 +514,8 @@ These are critical — Filament 5 changed several property declarations from sta
 - **Country pages**: `/jobs/location/{country}` — FAQ schema, city chips, other-countries sidebar
 - **City pages**: `/jobs/location/{country}/{city}` — breadcrumbs linking to country page
 - **Countries**: All ~248 ISO 3166-1 alpha-2 countries supported via `app/Constants/Countries.php`. Names come from PHP `intl` (`Locale::getDisplayRegion`), flags from Unicode regional-indicator pairs. No artificial whitelist — pSEO routes and the country filter dropdown work for any real ISO code. `JobsController::resolveCountryName()` delegates to `Countries::name()`.
+- **IndexNow (Bing/Yandex)**: `seo:indexnow` (hourly at :20) pushes newly approved jobs, just-expired jobs and new/updated blog posts via `IndexNowService`. Key in `INDEXNOW_KEY` (set in Dokploy UI), served at `/{key}.txt` by a route (Caddy falls through to Laravel). No-op without key or outside production (`--force`/`--dry-run`; `--all` = full backfill). Window stored in cache `indexnow:last_run`, advanced only on full success.
+- **Legacy WordPress URLs** (`/wp-*`, `/feed`, `/author`, `/tag`, `/category`, `/YYYY/MM/...` at root) return **410 Gone** — domain previously hosted WordPress and Bing still had those URLs.
 - **`seo_content`**: Nullable text column on `job_categories` table — admin-editable unique content per category to avoid thin pages
 
 ## UI Design System
