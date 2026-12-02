@@ -516,6 +516,8 @@ These are critical — Filament 5 changed several property declarations from sta
 - **Countries**: All ~248 ISO 3166-1 alpha-2 countries supported via `app/Constants/Countries.php`. Names come from PHP `intl` (`Locale::getDisplayRegion`), flags from Unicode regional-indicator pairs. No artificial whitelist — pSEO routes and the country filter dropdown work for any real ISO code. `JobsController::resolveCountryName()` delegates to `Countries::name()`.
 - **IndexNow (Bing/Yandex)**: `seo:indexnow` (hourly at :20) pushes newly approved jobs, just-expired jobs and new/updated blog posts via `IndexNowService`. Key in `INDEXNOW_KEY` (set in Dokploy UI), served at `/{key}.txt` by a route (Caddy falls through to Laravel). No-op without key or outside production (`--force`/`--dry-run`; `--all` = full backfill). Window stored in cache `indexnow:last_run`, advanced only on full success.
 - **Legacy WordPress URLs** (`/wp-*`, `/feed`, `/author`, `/tag`, `/category`, `/YYYY/MM/...` at root) return **410 Gone** — domain previously hosted WordPress and Bing still had those URLs.
+- **Location URLs are lowercase** (`/jobs/location/au/sydney`): `JobsController` 301s any other casing (query string kept). Build links only via `App\Support\LocationUrl::country()/city()` (views, sitemap, snapshot); `jobs.country` stores uppercase, so controllers query with `strtoupper()`.
+- **One canonical per page**: `layouts/partials/head.blade.php` prints the only `<link rel="canonical">` (default `url()->current()`). Pages override with `<x-slot name="canonical">` / `<x-slot name="description">`; never `@push` a second canonical or meta description.
 - **`seo_content`**: Nullable text column on `job_categories` table — admin-editable unique content per category to avoid thin pages
 
 ## UI Design System
@@ -813,6 +815,14 @@ The import command post-processes converted HTML:
 - 100 SEO topics with `status: "pending"` or `"published"`
 - Organized by category with `primary_keyword` for each
 - Check this file to find the next topic to write
+
+### Blog SEO features (2026-12)
+
+- **Scheduled publishing**: `BlogPost::published()` = `is_published` + `published_at <= now()` + not redirected. Used by `BlogService` (index, categories, detail 404, related), sitemap, IndexNow, Medium drip (`eligibleForMedium`). Import posts with a future `published_at` and they go live by themselves; IndexNow submits them on the first hourly run after that time (sitemap regenerates every odd hour). Admins can still preview them.
+- **Merged posts / redirects**: `config/blog.php` `redirects` (old-slug => target). `BlogController::view` 301s before the DB lookup; `published()` excludes old slugs; `blog:import` skips them; `seo:indexnow` submits each old URL once (cache `indexnow:submitted_blog_redirects`). Delete the old `.mdx` and re-import the target with `--force`. 2026-12-02: 4 render-prompt posts merged into `ai-rendering-prompt-engineering` (migration unpublishes them). `architect-salary-uk-guide` and `architect-salary-london` kept (different intent), cross-linked.
+- **Related posts**: `BlogService::getRelatedPosts()` (6, same category first then newest, cached hourly), `x-blog.related-posts`, rendered above the end newsletter banner. Replaced the old 3-card "You might also like".
+- **FAQPage JSON-LD**: `App\Support\BlogFaq` parses the rendered body (accordion or plain `<h2>FAQ</h2><h3>`), emitted in `blog/view.blade.php` only with ≥2 Q/A pairs. Value is Bing/LLM extraction (Google limits FAQ rich results).
+- **Job-market snapshot**: `JobMarketSnapshotService` + `x-blog.market-snapshot` (live jobs, % remote/hybrid, median low–high advertised pay annualised over 90 days in the dominant currency with n, top 3 cities). Shown only with ≥10 live jobs; pay only with n ≥20. Cached daily. Injected after the intro (before first H2) for slugs in `config/blog.php` `market_snapshots` (`'multi'` = top-8-country table, used by `how-much-do-architects-make`). No `.mdx` edits needed.
 
 ### Blog Styling
 
