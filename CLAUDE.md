@@ -846,6 +846,16 @@ Collect-only for now: no sending platform chosen yet. ArchGee's DB is the source
 - **Privacy policy** has a Newsletter section (stored fields, no selling, list may transfer with a sale of ArchGee).
 - **Local gotcha**: with `QUEUE_CONNECTION=sync` Debugbar throws `Failed stopping measure 'mailNNN'` on send — dev-only (Debugbar is `require-dev`, prod builds `--no-dev`).
 
+## Partner / Affiliate Links (`/go/{slug}`)
+
+- **Write links in posts as** `[Domestika](/go/domestika)` — never paste raw affiliate URLs into `.mdx`.
+- **Tables** `partner_links` (slug, name, `website_url`, nullable `affiliate_url`, `is_active`, notes, `clicks_count`) + `partner_link_clicks` (source_path from same-host referer, country, `was_affiliate`). Bots are redirected but not counted.
+- **Redirect** `PartnerLinkController` → `affiliate_url` if set, else `website_url` (so links work before approval); unknown/inactive slug → `/blog`. `X-Robots-Tag: noindex`; robots.txt disallows `/go/`.
+- **Render-time** `App\Support\PartnerLinkHtml::decorate()` (in `x-blog.post`) adds `rel="sponsored nofollow noopener" target="_blank"` and shows an affiliate disclosure box when a post contains `/go/` links — no re-import needed for that part.
+- **Admin**: Filament `Blog → Partner Links` — paste affiliate URL when a program approves you; table shows Earning (Affiliate / Plain link) and clicks 30d/all.
+- **Seeded** by `PartnerLinksSeeder` (callOnce, `firstOrCreate`, never overwrites): domestika, adobe, coursera, format, autodesk, d5-render, chaos, udemy, skillshare, wise, remote, zety. No programs exist for Midjourney, SketchUp, Rhino, Lumion (checked 2026-12-02).
+- **Deploy gotcha**: `blog:import --all` on deploy skips existing posts, so edited `.mdx` files need `php artisan blog:import {slug} --force` on prod.
+
 ## Medium Cross-Posting (semi-automated)
 
 Drip-fed daily reminder system for cross-posting ArchGee blog posts to Medium while preserving SEO via canonical URLs.
