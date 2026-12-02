@@ -804,6 +804,7 @@ The import command post-processes converted HTML:
 - **FAQ**: Every post must include 3-5 FAQs (`## FAQ` → `### Question?` → answer paragraph)
 - **ArchGee mentions**: Max 2-3 per post, natural placements linking to `/jobs`, `/tools`
 - **Quality**: Specific salary figures, real data, no filler, no AI-sounding phrases
+- **Anti-AI rules** (section "Write Like a Person, Not an AI"): no em/en dashes or ` -- ` as punctuation (` -- ` renders literally), no hype words (unlock, seamless, leverage, delve…), no "It's not X, it's Y" / "Whether you're" / "Here's why" / tricolons, answer-first intros, one original element per post, read-aloud test. Applies to new/edited posts only; existing posts were intentionally left as is.
 - **Tables**: Use markdown tables for salary data — they get auto-styled on import
 - **Categories**: Careers & Salaries, Location Guides, Remote Work, Career Growth, Industry Insights, Design & Architecture
 
