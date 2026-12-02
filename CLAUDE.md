@@ -852,7 +852,8 @@ Collect-only for now: no sending platform chosen yet. ArchGee's DB is the source
 - **Tables** `partner_links` (slug, name, `website_url`, nullable `affiliate_url`, `is_active`, notes, `clicks_count`) + `partner_link_clicks` (source_path from same-host referer, country, `was_affiliate`). Bots are redirected but not counted.
 - **Redirect** `PartnerLinkController` → `affiliate_url` if set, else `website_url` (so links work before approval); unknown/inactive slug → `/blog`. `X-Robots-Tag: noindex`; robots.txt disallows `/go/`.
 - **Render-time** `App\Support\PartnerLinkHtml::decorate()` (in `x-blog.post`) adds `rel="sponsored nofollow noopener" target="_blank"` and shows an affiliate disclosure box when a post contains `/go/` links — no re-import needed for that part.
-- **Admin**: Filament `Blog → Partner Links` — paste affiliate URL when a program approves you; table shows Earning (Affiliate / Plain link) and clicks 30d/all.
+- **Admin**: Filament `Blog → Partner Links` — paste affiliate URL when a program approves you; table shows Network, Earning (Affiliate / Plain link), clicks 30d/all, and per-row **Log in** (`dashboard_url`, e.g. app.impact.com / console.partnerize.com / members.cj.com / dash.partnerstack.com) and **Apply** (`join_url`, hidden once an affiliate URL is set) buttons.
+- **Program data** (network, join URL, dashboard URL) lives in `PartnerLinksSeeder::PROGRAMS`; migration `2026_12_02_000002` reuses it to backfill existing rows.
 - **Seeded** by `PartnerLinksSeeder` (callOnce, `firstOrCreate`, never overwrites): domestika, adobe, coursera, format, autodesk, d5-render, chaos, udemy, skillshare, wise, remote, zety. No programs exist for Midjourney, SketchUp, Rhino, Lumion (checked 2026-12-02).
 - **Deploy gotcha**: `blog:import --all` on deploy skips existing posts, so edited `.mdx` files need `php artisan blog:import {slug} --force` on prod.
 
