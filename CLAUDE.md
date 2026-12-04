@@ -622,6 +622,18 @@ CLOUDFLARE_R2_URL=https://<PUBLIC_URL>   # R2.dev subdomain or custom domain
 - **Livewire forms**: 4 states (form → loading → error → result), stone-* neutral colors, `rounded-full` buttons, Alpine.js `x-transition` on state changes
 - **Gallery** (`tools/index.blade.php`): dark hero, 3-column card grid with hover-lift animations
 
+## Free SEO Tools (`/tools/*` calculators, no signup, $0 per use)
+
+Research and backlog: `ArchGee-Website/docs/seo/free-tools-research.md` (batch 1 shipped 2026-12-04, batches 2-3 pending).
+
+- **Pages**: `/tools/architect-salary-calculator`, `/tools/freelance-architect-rate-calculator`, `/tools/architectural-paper-sizes`. `FreeToolsController` + `resources/views/tools/free/*.blade.php`; Alpine components pushed to the `tail` stack via `alpine:init`.
+- **Routing gotcha**: free tool routes are registered **before** the `ToolsController` group, otherwise `/tools/{slug}` (AI image tools) swallows them. Same for any new `/tools/x` page.
+- **Shared components**: `x-free-tool.hero`, `x-free-tool.schema` (WebApplication + BreadcrumbList + FAQPage; FAQ text must match the visible `x-free-tool.faq`), `x-free-tool.faq`.
+- **Catalog**: `FreeToolsController::catalog()` feeds the `/tools` hub section, the footer and `/llms.txt`. Add a new tool there and it shows up in all three. `seo:indexnow` submits each catalog URL once (cache `indexnow:submitted_free_tools`) and on every `--all`. Sitemap picks them up through the `sitemapped` middleware.
+- **Salary data**: `SalaryBenchmarkService::matrix()` = advertised pay from ArchGee job ads, last 180 days, per country x category x seniority, published only at n >= 20 in one currency, cached daily. Annualising lives in `App\Support\SalaryMath` (shared with `JobMarketSnapshotService`). Never show invented or estimated figures; thin cells show "not enough ads".
+- **Query params**: don't use `country`, `category`, `seniority` etc. on tool URLs: the head partial noindexes pages with those params. Tool state stays in Alpine.
+- **Tracking**: `window.archgeeTrack?.track('tool_used' | 'tool_cta_clicked', {tool: slug})`; CTAs carry `utm_source=tool&utm_campaign={slug}`.
+
 ## AI Enrichment Config
 
 ```env
