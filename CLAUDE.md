@@ -578,8 +578,8 @@ User → POST /api/v1/tools/{slug}/generate (or Livewire submit)
 ### Tool Abstraction (`app/AI/Tools/`)
 
 - `BaseTool` — abstract class: `slug()`, `name()`, `description()`, `tagline()`, `ctaLabel()`, `steps()`, `icon()`, `replicateModel()`, `inputSchema()`, `buildReplicatePayload()`, `extractOutputUrl()`
-- `InteriorDesignerTool` — room photo → redesigned space (Replicate model: `adirik/interior-design`)
-- `SketchToDesignTool` — sketch → photorealistic render (configurable default model)
+- `InteriorDesignerTool` — room photo → redesigned space. All tools use `google/nano-banana-2` (fixed in `config/services.php`; `ReplicateService` maps payloads to Nano Banana input)
+- `SketchToDesignTool` — sketch → photorealistic render
 - `ToolRegistry` — singleton, auto-discovers tools by scanning `app/AI/Tools/` for `BaseTool` subclasses
 
 ### Adding a New Tool (3 files)
@@ -594,7 +594,7 @@ Everything else (gallery, API endpoints, queue job, admin panel, status polling)
 
 ```env
 REPLICATE_API_KEY=r8_...
-REPLICATE_DEFAULT_MODEL=owner/model:version
+# Model is fixed in config/services.php: google/nano-banana-2 (no env var)
 REPLICATE_POLL_TIMEOUT=300
 REPLICATE_FREE_DAILY_LIMIT=3
 ```
