@@ -711,6 +711,11 @@ Don't use `recaptchaApiJsScriptTag()` / `recaptchaApiChallengeTag()` in Livewire
 
 When writing or reviewing code, always follow these security rules:
 
+### Never Read or Print Secrets (agents)
+- **Never read, cat, grep, print or log `.env` files** (local or prod), `printenv`/`env`, `docker inspect`, or `config('...key...')` values. Check presence only: `filled(config('services.x.key'))` → `true/false`, or `grep -c '^KEY=' .env` (count, not value).
+- On prod (SSH/tinker): never dump env/config; output only booleans/counts. Secrets go in the Dokploy UI, never in chat, logs, commits or local files.
+- A leaked value must be rotated at the provider; tell the user right away.
+
 ### Secret Comparison
 - **Always use `hash_equals()`** for comparing secrets (API keys, tokens, hashes) — never `===` or `!==` (timing attack risk)
 
