@@ -42,7 +42,7 @@ Job Description (first 2000 chars): {{description}}
 Return JSON:
 {
   "relevant": true|false,
-  "category_slug": "architect|interior-designer|landscape-architect|urban-designer|urban-planner|bim-specialist|project-manager|sustainability-consultant|heritage-consultant|other",
+  "category_slug": "architect|interior-designer|landscape-architect|urban-designer|urban-planner|bim-specialist|project-manager|sustainability-consultant|heritage-consultant|structural-engineer|other",
   "confidence": 0.0-1.0,
   "reasoning": "One sentence explanation"
 }

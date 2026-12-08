@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-**ArchGee** is an AI-powered niche job aggregation platform exclusively for built-environment professionals (architects, interior designers, landscape architects, urban designers, BIM specialists, sustainability consultants, heritage consultants).
+**ArchGee** is an AI-powered niche job aggregation platform exclusively for built-environment professionals (architects, interior designers, landscape architects, urban designers, BIM specialists, structural engineers, sustainability consultants, heritage consultants). Civil, MEP, mechanical, electrical, geotechnical and building-services engineers are out of scope.
 
 **Key differentiators**: No employer accounts, AI-powered relevance filtering, Google Jobs schema, multi-source ingestion pipeline, clean niche focus.
 
@@ -217,7 +217,7 @@ Jobs are sorted with the user's detected country first, then remote jobs, then e
 | Model | Purpose |
 |-------|---------|
 | `Job` | Core job posting (UUID PK, soft deletes, Scout searchable) |
-| `JobCategory` | Category taxonomy (slug, icon, sort_order) |
+| `JobCategory` | Category taxonomy (slug, icon, sort_order). Slugs: architect, interior-designer, landscape-architect, urban-designer, urban-planner, bim-specialist, project-manager, sustainability-consultant, heritage-consultant, structural-engineer (not on homepage), other |
 | `JobSource` | External sources (api_token encrypted, config JSON) |
 | `JobTag` | Tags (M2M via `job_tag` pivot) |
 | `JobAlert` | User alert subscriptions (filters JSON, frequency) |
