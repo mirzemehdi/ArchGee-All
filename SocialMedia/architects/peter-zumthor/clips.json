@@ -1,0 +1,69 @@
+{
+  "source": "source/uhjwnxeEIwk.mp4",
+  "credit": "Amor Vacui / Interviews. Peter Zumthor",
+  "out_dir": "shorts",
+  "prefix": "",
+  "note": "CC BY source, see SOURCES.md. No music: no track in songs/ is cleared yet. Scores 0-10.",
+  "style": {
+    "captions": "highlight",
+    "trim_silence": true,
+    "zoom": true
+  },
+  "clips": [
+    {
+      "id": "the-greatest-compliment",
+      "start": 81.0,
+      "end": 139.7,
+      "hook": "Zumthor's idea of the biggest compliment",
+      "caption": "Your grandchildren walk past a building. They don't know who designed it. They just say: this is a great building. Peter Zumthor can't imagine a bigger compliment.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Amor Vacui / Interviews. Peter Zumthor. 15. Biennale di Architettura di Venezia\" by Amor Vacui, youtube.com/watch?v=uhjwnxeEIwk, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #peterzumthor",
+      "punch_words": [
+        "challenge",
+        "people",
+        "grandchildren",
+        "compliment"
+      ],
+      "scores": {
+        "hook": 7,
+        "engagement": 8,
+        "value": 9,
+        "shareability": 9
+      }
+    },
+    {
+      "id": "no-venetian-sky",
+      "start": 10.0,
+      "end": 33.1,
+      "hook": "You can't ship a sky to Venice",
+      "caption": "Peter Zumthor had a Los Angeles project to show at the Venice Biennale, but no Los Angeles sky. So he had to build the atmosphere inside a dark room.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Amor Vacui / Interviews. Peter Zumthor. 15. Biennale di Architettura di Venezia\" by Amor Vacui, youtube.com/watch?v=uhjwnxeEIwk, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #peterzumthor",
+      "punch_words": [
+        "Venice",
+        "sky",
+        "atmosphere"
+      ],
+      "scores": {
+        "hook": 7,
+        "engagement": 7,
+        "value": 7,
+        "shareability": 6
+      }
+    },
+    {
+      "id": "atmosphere-is-important",
+      "start": 62.6,
+      "end": 79.6,
+      "hook": "\"For me, the atmosphere is important\"",
+      "caption": "Gold floor, dark room, textiles from the Silk Road. Peter Zumthor on why atmosphere comes first.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Amor Vacui / Interviews. Peter Zumthor. 15. Biennale di Architettura di Venezia\" by Amor Vacui, youtube.com/watch?v=uhjwnxeEIwk, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #peterzumthor",
+      "punch_words": [
+        "playful",
+        "mosque",
+        "atmosphere"
+      ],
+      "scores": {
+        "hook": 6,
+        "engagement": 6,
+        "value": 6,
+        "shareability": 6
+      }
+    }
+  ]
+}

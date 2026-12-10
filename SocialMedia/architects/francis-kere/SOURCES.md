@@ -10,7 +10,7 @@
 | Length | 1:01:55 |
 | YouTube licence | Creative Commons Attribution licence (reuse allowed) = CC BY 3.0 |
 | Who owns the footage | Columbia GSAPP's own lecture series recording (Kéré lecture with a response by Dean Amale Andraos, remote, 2021). |
-| Local files | none yet (not downloaded) |
+| Local files | `source/odYm_CMF54M.mp4` (+ transcript), downloaded 2026-12-10, licence re-checked CC BY that day |
 | Checked | 2026-12-10, `~/bin/yt-dlp -j --skip-download` `license` field |
 
 **Rights status: CLEARED (CC BY).** Commercial use and edits are allowed if we credit the source.
@@ -29,6 +29,8 @@ Quotable moments (from auto-captions, so check the wording by ear before burning
 
 Speaking quality: Warm and sincere; strong accent and loose grammar, so it needs captions. It's a remote lecture (webcam quality). Cut the connection-drop apologies (3:45-5:00, around 44:15, 46:15+). 5:00-22:00 and 28:00-44:00 are slide narration. The first 3:30 is the dean's intro.
 
+
+**Used for shorts (2026-12-10): only the Q&A, 46:30 to the end**, where Kéré's webcam fills half the frame. The lecture itself (3:30-46:00) is slides full of third-party photos (Eiffel Tower, "Lunch atop a Skyscraper", project photos by outside photographers) with a tiny webcam thumbnail, so it is out. The quote table above is from the lecture part and is not used. Clips: `clips.json`.
 
 Rules that still apply under CC BY:
 - Credit as above on every post. Don't use the channel's logo as if it were ours.

@@ -13,7 +13,9 @@
 | Local files | none yet (not downloaded) |
 | Checked | 2026-12-10, `~/bin/yt-dlp -j --skip-download` `license` field |
 
-**Rights status: CLEARED (CC BY).** Commercial use and edits are allowed if we credit the source.
+**Rights status: CLEARED (CC BY), but NOT USABLE for shorts (checked 2026-12-10).** Ito speaks Japanese with English subtitles burned in, so our word captions can't be generated (Whisper output is nonsense), and most of the 3:57 is photos of his buildings that may not be Dezeen's own. Downloaded copy kept locally only.
+
+**Licence:** Commercial use and edits are allowed if we credit the source.
 
 Attribution line (put it in the caption or description of every post that uses this footage):
 

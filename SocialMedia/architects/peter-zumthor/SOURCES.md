@@ -10,7 +10,7 @@
 | Length | 2:25 |
 | YouTube licence | Creative Commons Attribution licence (reuse allowed) = CC BY 3.0 |
 | Who owns the footage | Description credits interview and video to Amor Vacui's own team (Marzio Di Pace, Claudia Palumbo, Rosa Sessa; editing Roberto Amato). Own footage. |
-| Local files | none yet (not downloaded) |
+| Local files | `source/uhjwnxeEIwk.mp4` (+ transcript), downloaded 2026-12-10, licence re-checked CC BY that day |
 | Checked | 2026-12-10, `~/bin/yt-dlp -j --skip-download` `license` field |
 
 **Rights status: CLEARED (CC BY).** Commercial use and edits are allowed if we credit the source.
@@ -28,6 +28,8 @@ Quotable moments (from auto-captions, so check the wording by ear before burning
 
 Speaking quality: Weak for shorts: heavy accent, broken grammar, garbled auto-captions, 0:00-1:00 is exhibition narration. Only 2:25 long. Check by ear before use; lowest priority.
 
+
+**Used for shorts (2026-12-10):** 3 clips in `clips.json`. The English is clearer by ear than the auto-captions suggested. Skip 0:00-9:30 (Amor Vacui and Biennale title cards over B-roll).
 
 Rules that still apply under CC BY:
 - Credit as above on every post. Don't use the channel's logo as if it were ours.

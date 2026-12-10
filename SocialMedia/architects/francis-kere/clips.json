@@ -1,0 +1,86 @@
+{
+  "source": "source/odYm_CMF54M.mp4",
+  "credit": "Francis Kéré, Columbia GSAPP lecture",
+  "out_dir": "shorts",
+  "prefix": "",
+  "note": "CC BY source, see SOURCES.md. Only the Q&A (46:30 on) is used: the lecture part is slides with third-party photos and a tiny webcam. No music. Scores 0-10.",
+  "style": {
+    "captions": "highlight",
+    "trim_silence": true,
+    "zoom": true
+  },
+  "clips": [
+    {
+      "id": "what-can-we-do-to-help",
+      "start": 3511.1,
+      "end": 3560.4,
+      "hook": "\"What can we do to help you?\"",
+      "caption": "Asked what the audience could do for him, Francis Kéré talked about privilege, from a village where he was swatting mosquitoes during the lecture.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Francis Kéré\" by Columbia GSAPP, youtube.com/watch?v=odYm_CMF54M, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #franciskere",
+      "punch_words": [
+        "privilege",
+        "mosquitoes",
+        "malaria"
+      ],
+      "scores": {
+        "hook": 9,
+        "engagement": 8,
+        "value": 8,
+        "shareability": 9
+      }
+    },
+    {
+      "id": "clay-poor-peoples-material",
+      "start": 3000.7,
+      "end": 3061.6,
+      "hook": "Clay is 'poor people's material'. Kéré disagrees",
+      "caption": "In Burkina Faso, clay is seen as poor people's material and concrete as progress. Francis Kéré builds full-size mock-ups until his community believes him.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Francis Kéré\" by Columbia GSAPP, youtube.com/watch?v=odYm_CMF54M, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #franciskere",
+      "punch_words": [
+        "clay",
+        "concrete",
+        "mock-ups"
+      ],
+      "scores": {
+        "hook": 8,
+        "engagement": 8,
+        "value": 9,
+        "shareability": 8
+      }
+    },
+    {
+      "id": "only-one-architecture-magazine",
+      "start": 3391.3,
+      "end": 3420.9,
+      "hook": "Africa had one architecture magazine. It stopped",
+      "caption": "Francis Kéré on why his work was famous in the West before it was known across Africa.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Francis Kéré\" by Columbia GSAPP, youtube.com/watch?v=odYm_CMF54M, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #franciskere",
+      "punch_words": [
+        "one",
+        "magazine",
+        "West"
+      ],
+      "scores": {
+        "hook": 8,
+        "engagement": 7,
+        "value": 8,
+        "shareability": 8
+      }
+    },
+    {
+      "id": "use-our-profession",
+      "start": 3615.8,
+      "end": 3640.6,
+      "hook": "\"Use our profession to serve humanity\"",
+      "caption": "Francis Kéré's answer to students who ask how they can help: use architecture to create, inspire and serve people.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Francis Kéré\" by Columbia GSAPP, youtube.com/watch?v=odYm_CMF54M, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #franciskere",
+      "punch_words": [
+        "profession",
+        "humanity",
+        "better"
+      ],
+      "scores": {
+        "hook": 7,
+        "engagement": 7,
+        "value": 8,
+        "shareability": 8
+      }
+    }
+  ]
+}
