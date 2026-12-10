@@ -1,0 +1,68 @@
+{
+  "source": "source/AzETPy-b7Uo.mp4",
+  "credit": "Urban Age Shaping Cities: Alejandro Aravena - Reporting from the front",
+  "out_dir": "shorts",
+  "prefix": "",
+  "note": "CC BY source, see SOURCES.md. No music: no track in songs/ is cleared yet. Scores 0-10.",
+  "style": {
+    "captions": "highlight",
+    "trim_silence": true,
+    "zoom": true
+  },
+  "clips": [
+    {
+      "id": "what-architects-do",
+      "start": 49.5,
+      "end": 99.5,
+      "hook": "What do architects actually do?",
+      "caption": "\"What architects do is give form to the places where people live. It's not more complicated than that, but also not easier than that.\" Alejandro Aravena, Pritzker 2016.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Urban Age Shaping Cities: Alejandro Aravena - Reporting from the front\" by LSE Cities (Urban Age), youtube.com/watch?v=AzETPy-b7Uo, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #alejandroaravena",
+      "punch_words": [
+        "synthesis",
+        "form",
+        "people"
+      ],
+      "scores": {
+        "hook": 8,
+        "engagement": 7,
+        "value": 9,
+        "shareability": 8
+      }
+    },
+    {
+      "id": "give-away-public-space",
+      "start": 589.2,
+      "end": 647.9,
+      "hook": "Give away land, make more money",
+      "caption": "Developers try to give away as little public land as possible. Alejandro Aravena explains why that loses them money.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Urban Age Shaping Cities: Alejandro Aravena - Reporting from the front\" by LSE Cities (Urban Age), youtube.com/watch?v=AzETPy-b7Uo, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #alejandroaravena",
+      "punch_words": [
+        "public",
+        "profitable",
+        "value"
+      ],
+      "scores": {
+        "hook": 7,
+        "engagement": 7,
+        "value": 8,
+        "shareability": 7
+      }
+    },
+    {
+      "id": "boldness-and-audacity",
+      "start": 1244.9,
+      "end": 1294.7,
+      "hook": "Architects need more boldness, not less",
+      "caption": "Asked if architects should be more modest, Alejandro Aravena says yes and no. The challenges ahead need boldness.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Urban Age Shaping Cities: Alejandro Aravena - Reporting from the front\" by LSE Cities (Urban Age), youtube.com/watch?v=AzETPy-b7Uo, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #alejandroaravena",
+      "punch_words": [
+        "boldness",
+        "audacity",
+        "society"
+      ],
+      "scores": {
+        "hook": 7,
+        "engagement": 6,
+        "value": 8,
+        "shareability": 7
+      }
+    }
+  ]
+}

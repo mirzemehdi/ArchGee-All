@@ -1,0 +1,68 @@
+{
+  "source": "source/xIrHWinSol4.mp4",
+  "credit": "Rem Koolhaas interview: OMA/Progress",
+  "out_dir": "shorts",
+  "prefix": "",
+  "note": "CC BY source, see SOURCES.md. No music: no track in songs/ is cleared yet. Scores 0-10.",
+  "style": {
+    "captions": "highlight",
+    "trim_silence": true,
+    "zoom": true
+  },
+  "clips": [
+    {
+      "id": "architects-are-control-freaks",
+      "start": 71.7,
+      "end": 108.9,
+      "hook": "\"Architects are control freaks\"",
+      "caption": "Rem Koolhaas handed his own retrospective to outside curators and let them black out what OMA couldn't show. His take on why architects rarely do that.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Rem Koolhaas interview: OMA/Progress\" by Dezeen, youtube.com/watch?v=xIrHWinSol4, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #remkoolhaas",
+      "punch_words": [
+        "control",
+        "freaks",
+        "surrender"
+      ],
+      "scores": {
+        "hook": 9,
+        "engagement": 8,
+        "value": 7,
+        "shareability": 9
+      }
+    },
+    {
+      "id": "building-as-a-lens",
+      "start": 273.5,
+      "end": 317.3,
+      "hook": "Stop photographing people looking at buildings",
+      "caption": "Rem Koolhaas on why the best buildings don't ask for attention: they frame what's around them.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Rem Koolhaas interview: OMA/Progress\" by Dezeen, youtube.com/watch?v=xIrHWinSol4, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #remkoolhaas",
+      "punch_words": [
+        "irritating",
+        "frame",
+        "lens"
+      ],
+      "scores": {
+        "hook": 8,
+        "engagement": 7,
+        "value": 8,
+        "shareability": 8
+      }
+    },
+    {
+      "id": "cctv-transparent-model",
+      "start": 377.4,
+      "end": 396.2,
+      "hook": "Why OMA built a see-through CCTV model",
+      "caption": "Almost winning CCTV in Beijing, OMA was told to make a transparent model \"for our leaders, because they will not understand.\"\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Rem Koolhaas interview: OMA/Progress\" by Dezeen, youtube.com/watch?v=xIrHWinSol4, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #remkoolhaas",
+      "punch_words": [
+        "transparent",
+        "leaders",
+        "understand"
+      ],
+      "scores": {
+        "hook": 8,
+        "engagement": 7,
+        "value": 6,
+        "shareability": 8
+      }
+    }
+  ]
+}

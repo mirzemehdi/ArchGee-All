@@ -1,0 +1,67 @@
+{
+  "source": "source/eFCf9CwUOxs.mp4",
+  "credit": "Urban Age Electric City: Bjarke Ingels",
+  "out_dir": "shorts",
+  "prefix": "",
+  "note": "CC BY source, see SOURCES.md. No music: no track in songs/ is cleared yet. Scores 0-10.",
+  "style": {
+    "captions": "highlight",
+    "trim_silence": true,
+    "zoom": true
+  },
+  "clips": [
+    {
+      "id": "ski-slope-power-plant",
+      "start": 886.2,
+      "end": 924.4,
+      "hook": "Denmark has no mountains, so BIG built one",
+      "caption": "No mountains in Denmark, plenty of trash. So Bjarke Ingels put a ski slope on a power plant. Would you ski on a waste-to-energy plant?\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Urban Age Electric City: Bjarke Ingels\" by LSE Cities (Urban Age), youtube.com/watch?v=eFCf9CwUOxs, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #bjarkeingels",
+      "punch_words": [
+        "mountains",
+        "trash",
+        "ski"
+      ],
+      "scores": {
+        "hook": 9,
+        "engagement": 8,
+        "value": 7,
+        "shareability": 9
+      }
+    },
+    {
+      "id": "we-want-noodles",
+      "start": 440.5,
+      "end": 469.3,
+      "hook": "Why a Moroccan fountain in Copenhagen?",
+      "caption": "\"We don't eat Chinese food to be nice to the Chinese. Sometimes we want noodles.\" Bjarke Ingels on borrowing the best ideas from every culture.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Urban Age Electric City: Bjarke Ingels\" by LSE Cities (Urban Age), youtube.com/watch?v=eFCf9CwUOxs, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #bjarkeingels",
+      "punch_words": [
+        "noodles",
+        "fountain"
+      ],
+      "scores": {
+        "hook": 8,
+        "engagement": 8,
+        "value": 7,
+        "shareability": 8
+      }
+    },
+    {
+      "id": "smoke-ring-chimney",
+      "start": 960.9,
+      "end": 1016.8,
+      "hook": "A chimney that blows smoke rings",
+      "caption": "Every fifth smoke ring from this chimney means one tonne of CO2. Bjarke Ingels on making the invisible visible.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Urban Age Electric City: Bjarke Ingels\" by LSE Cities (Urban Age), youtube.com/watch?v=eFCf9CwUOxs, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #bjarkeingels",
+      "punch_words": [
+        "smoke",
+        "knowledge",
+        "ton"
+      ],
+      "scores": {
+        "hook": 8,
+        "engagement": 7,
+        "value": 8,
+        "shareability": 8
+      }
+    }
+  ]
+}

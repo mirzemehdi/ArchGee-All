@@ -1,0 +1,50 @@
+{
+  "source": "source/afR99vPDGlM.mp4",
+  "credit": "Cities WITHOUT, Lord Norman Foster's Keynote",
+  "out_dir": "shorts",
+  "prefix": "",
+  "note": "CC BY source, see SOURCES.md. No music: no track in songs/ is cleared yet. Scores 0-10.",
+  "style": {
+    "captions": "highlight",
+    "trim_silence": true,
+    "zoom": true
+  },
+  "clips": [
+    {
+      "id": "green-since-1967",
+      "start": 6.7,
+      "end": 54.7,
+      "hook": "Norman Foster was doing green architecture in 1967",
+      "caption": "Before it even had a name. Norman Foster on what sustainability means to him: working with nature, and technology as a means to social ends.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Cities WITHOUT, Lord Norman Foster's Keynote\" by MIT Media Lab, youtube.com/watch?v=afR99vPDGlM, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #normanfoster",
+      "punch_words": [
+        "1967",
+        "radical",
+        "nature"
+      ],
+      "scores": {
+        "hook": 8,
+        "engagement": 7,
+        "value": 8,
+        "shareability": 8
+      }
+    },
+    {
+      "id": "plant-a-seed-grow-a-building",
+      "start": 2593.4,
+      "end": 2650.4,
+      "hook": "What if you could grow a building from a seed?",
+      "caption": "Trees that glow as street lights. Buildings grown from seeds. Norman Foster's manifesto: power without grids, buildings without construction.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Cities WITHOUT, Lord Norman Foster's Keynote\" by MIT Media Lab, youtube.com/watch?v=afR99vPDGlM, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #normanfoster",
+      "punch_words": [
+        "tree",
+        "seed",
+        "construction"
+      ],
+      "scores": {
+        "hook": 9,
+        "engagement": 8,
+        "value": 7,
+        "shareability": 9
+      }
+    }
+  ]
+}

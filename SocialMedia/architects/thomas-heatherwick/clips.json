@@ -1,0 +1,68 @@
+{
+  "source": "source/bhhKtCRh-QQ.mp4",
+  "credit": "Thomas Heatherwick on designing a new bus for London",
+  "out_dir": "shorts",
+  "prefix": "",
+  "note": "CC BY source, see SOURCES.md. No music: no track in songs/ is cleared yet. Scores 0-10.",
+  "style": {
+    "captions": "highlight",
+    "trim_silence": true,
+    "zoom": true
+  },
+  "clips": [
+    {
+      "id": "double-decker-make-it-red",
+      "start": 88.8,
+      "end": 132.9,
+      "hook": "The whole brief for London's bus: make it red",
+      "caption": "For decades the only rule for London buses was double-decker and red. Thomas Heatherwick on purple seats with yellow spots and what a design team fixes.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Thomas Heatherwick on designing a new bus for London\" by Dezeen, youtube.com/watch?v=bhhKtCRh-QQ, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #thomasheatherwick",
+      "punch_words": [
+        "red",
+        "purple",
+        "spots"
+      ],
+      "scores": {
+        "hook": 9,
+        "engagement": 8,
+        "value": 7,
+        "shareability": 9
+      }
+    },
+    {
+      "id": "make-it-look-good-dirty",
+      "start": 343.2,
+      "end": 404.0,
+      "hook": "Design it to look good dirty",
+      "caption": "Buses get cleaned once a day. Slush, salt, kebab. Thomas Heatherwick on designing a seat pattern for real life.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Thomas Heatherwick on designing a new bus for London\" by Dezeen, youtube.com/watch?v=bhhKtCRh-QQ, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #thomasheatherwick",
+      "punch_words": [
+        "dirty",
+        "kebab",
+        "pattern"
+      ],
+      "scores": {
+        "hook": 9,
+        "engagement": 8,
+        "value": 8,
+        "shareability": 8
+      }
+    },
+    {
+      "id": "not-cute-its-big",
+      "start": 249.3,
+      "end": 292.6,
+      "hook": "\"It's not cute, it's a big thing\"",
+      "caption": "Most buses are boxes with a lid. Thomas Heatherwick on rounding off a vehicle three metres longer than the old Routemaster.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Thomas Heatherwick on designing a new bus for London\" by Dezeen, youtube.com/watch?v=bhhKtCRh-QQ, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #thomasheatherwick",
+      "punch_words": [
+        "cute",
+        "boxes",
+        "rounding"
+      ],
+      "scores": {
+        "hook": 7,
+        "engagement": 7,
+        "value": 7,
+        "shareability": 7
+      }
+    }
+  ]
+}

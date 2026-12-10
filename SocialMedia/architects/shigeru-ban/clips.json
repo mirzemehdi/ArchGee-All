@@ -1,0 +1,68 @@
+{
+  "source": "source/US5KlX_gudY_clean.mp4",
+  "credit": "Shigeru Ban Archiculture Extras Interview",
+  "out_dir": "shorts",
+  "prefix": "",
+  "note": "CC BY source, see SOURCES.md. No music: no track in songs/ is cleared yet. Scores 0-10.",
+  "style": {
+    "captions": "highlight",
+    "trim_silence": true,
+    "zoom": true
+  },
+  "clips": [
+    {
+      "id": "travel-is-the-training",
+      "start": 177.7,
+      "end": 207.0,
+      "hook": "Shigeru Ban's best advice for architecture students",
+      "caption": "Not books, not internships. Shigeru Ban says the most important training for an architect is travel. Agree?\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Shigeru Ban Archiculture Extras Interview\" by Arbuckle Industries, youtube.com/watch?v=US5KlX_gudY, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #shigeruban",
+      "punch_words": [
+        "travelling",
+        "reading",
+        "training"
+      ],
+      "scores": {
+        "hook": 9,
+        "engagement": 8,
+        "value": 9,
+        "shareability": 9
+      }
+    },
+    {
+      "id": "buildings-kill-people",
+      "start": 134.3,
+      "end": 176.4,
+      "hook": "Earthquakes don't kill people. Buildings do.",
+      "caption": "Thousands of schools collapsed, no government buildings did. Shigeru Ban on why disasters are man-made and what architects owe.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Shigeru Ban Archiculture Extras Interview\" by Arbuckle Industries, youtube.com/watch?v=US5KlX_gudY, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #shigeruban",
+      "punch_words": [
+        "kill",
+        "collapse",
+        "responsibility"
+      ],
+      "scores": {
+        "hook": 9,
+        "engagement": 8,
+        "value": 8,
+        "shareability": 8
+      }
+    },
+    {
+      "id": "architecture-for-the-few",
+      "start": 43.0,
+      "end": 94.8,
+      "hook": "Architects have always worked for the rich",
+      "caption": "Kings, religions, corporations. Shigeru Ban on why architecture made power visible, and who it left out.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Shigeru Ban Archiculture Extras Interview\" by Arbuckle Industries, youtube.com/watch?v=US5KlX_gudY, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #shigeruban",
+      "punch_words": [
+        "privileged",
+        "power",
+        "society"
+      ],
+      "scores": {
+        "hook": 8,
+        "engagement": 7,
+        "value": 8,
+        "shareability": 7
+      }
+    }
+  ]
+}

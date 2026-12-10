@@ -1,0 +1,67 @@
+{
+  "source": "source/f6oKlaox6GM.mp4",
+  "credit": "Richard Rogers interview: Architects have a \"responsibility to society\"",
+  "out_dir": "shorts",
+  "prefix": "",
+  "note": "CC BY source, see SOURCES.md. No music: no track in songs/ is cleared yet. Scores 0-10.",
+  "style": {
+    "captions": "highlight",
+    "trim_silence": true,
+    "zoom": true
+  },
+  "clips": [
+    {
+      "id": "appalling-student",
+      "start": 191.0,
+      "end": 216.1,
+      "hook": "Richard Rogers was an appalling student",
+      "caption": "Everyone called him stupid. Then he found out he had learning difficulties. Richard Rogers on a hard start and a fantastic second half.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Richard Rogers interview: Architects have a \"responsibility to society\"\" by Dezeen, youtube.com/watch?v=f6oKlaox6GM, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #richardrogers",
+      "punch_words": [
+        "appalling",
+        "stupid",
+        "fantastic"
+      ],
+      "scores": {
+        "hook": 9,
+        "engagement": 8,
+        "value": 9,
+        "shareability": 9
+      }
+    },
+    {
+      "id": "i-didnt-know",
+      "start": 114.3,
+      "end": 136.8,
+      "hook": "\"Why didn't you tell me what it looked like?\"",
+      "caption": "The chairman of Lloyd's asked Richard Rogers why he never said what the building would look like. His answer: because I didn't know.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Richard Rogers interview: Architects have a \"responsibility to society\"\" by Dezeen, youtube.com/watch?v=f6oKlaox6GM, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #richardrogers",
+      "punch_words": [
+        "teams",
+        "hangover",
+        "know"
+      ],
+      "scores": {
+        "hook": 9,
+        "engagement": 8,
+        "value": 8,
+        "shareability": 8
+      }
+    },
+    {
+      "id": "responsibility-to-society",
+      "start": 65.1,
+      "end": 114.2,
+      "hook": "Leave the city more beautiful than you found it",
+      "caption": "\"I will leave this city more beautiful than I entered it.\" Richard Rogers on the oath he thinks every architect should take.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Richard Rogers interview: Architects have a \"responsibility to society\"\" by Dezeen, youtube.com/watch?v=f6oKlaox6GM, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #richardrogers",
+      "punch_words": [
+        "beautiful",
+        "oath"
+      ],
+      "scores": {
+        "hook": 7,
+        "engagement": 7,
+        "value": 8,
+        "shareability": 8
+      }
+    }
+  ]
+}

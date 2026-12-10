@@ -1,0 +1,49 @@
+{
+  "source": "source/43CcS9fYQuA.mp4",
+  "credit": "Rem Koolhaas interview: OMA's current preoccupations",
+  "out_dir": "shorts",
+  "prefix": "",
+  "note": "CC BY source, see SOURCES.md. No music: no track in songs/ is cleared yet. Scores 0-10.",
+  "style": {
+    "captions": "highlight",
+    "trim_silence": true,
+    "zoom": true
+  },
+  "clips": [
+    {
+      "id": "what-about-the-countryside",
+      "start": 1.2,
+      "end": 33.2,
+      "hook": "Everyone talks about cities. Koolhaas went rural",
+      "caption": "\"Cities, blah, blah, blah.\" Rem Koolhaas got tired of the cliché and asked what happens to the places left behind.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Rem Koolhaas interview: OMA's current preoccupations\" by Dezeen, youtube.com/watch?v=43CcS9fYQuA, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #remkoolhaas",
+      "punch_words": [
+        "cliche",
+        "countryside"
+      ],
+      "scores": {
+        "hook": 9,
+        "engagement": 8,
+        "value": 7,
+        "shareability": 8
+      }
+    },
+    {
+      "id": "generic-buildings",
+      "start": 76.8,
+      "end": 105.9,
+      "hook": "After decades of wild shapes, neutral buildings?",
+      "caption": "Rem Koolhaas compares architecture to medicine: maybe it's time for generics.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Rem Koolhaas interview: OMA's current preoccupations\" by Dezeen, youtube.com/watch?v=43CcS9fYQuA, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #remkoolhaas",
+      "punch_words": [
+        "exhibitionistic",
+        "generics",
+        "neutral"
+      ],
+      "scores": {
+        "hook": 8,
+        "engagement": 7,
+        "value": 8,
+        "shareability": 8
+      }
+    }
+  ]
+}
