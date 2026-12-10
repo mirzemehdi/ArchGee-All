@@ -62,7 +62,12 @@
         "engagement": 7,
         "value": 6,
         "shareability": 8
-      }
+      },
+      "layout": "blur",
+      "style": {
+        "trim_silence": false
+      },
+      "note": "2026-12-10: face crop drifted onto a dark wall at 2.8-4.8s and missed the plaster model. Full-frame (blur) layout keeps the model in view. Silence trim off."
     }
   ]
 }

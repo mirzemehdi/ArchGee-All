@@ -12,7 +12,7 @@
   "clips": [
     {
       "id": "travel-is-the-training",
-      "start": 177.7,
+      "start": 185.3,
       "end": 207.0,
       "hook": "Shigeru Ban's best advice for architecture students",
       "caption": "Not books, not internships. Shigeru Ban says the most important training for an architect is travel. Agree?\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Shigeru Ban Archiculture Extras Interview\" by Arbuckle Industries, youtube.com/watch?v=US5KlX_gudY, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #shigeruban",
@@ -26,7 +26,12 @@
         "engagement": 8,
         "value": 9,
         "shareability": 9
-      }
+      },
+      "style": {
+        "show_hook": true,
+        "trim_silence": false
+      },
+      "note": "2026-12-10: was 177.7, which opened on the source question card (black screen, cropped text). Starts at \"Many different countries\" now; hook on screen gives the context. Silence trim off."
     },
     {
       "id": "buildings-kill-people",
@@ -48,7 +53,7 @@
     },
     {
       "id": "architecture-for-the-few",
-      "start": 43.0,
+      "start": 48.6,
       "end": 94.8,
       "hook": "Architects have always worked for the rich",
       "caption": "Kings, religions, corporations. Shigeru Ban on why architecture made power visible, and who it left out.\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Shigeru Ban Archiculture Extras Interview\" by Arbuckle Industries, youtube.com/watch?v=US5KlX_gudY, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #shigeruban",
@@ -62,7 +67,12 @@
         "engagement": 7,
         "value": 8,
         "shareability": 7
-      }
+      },
+      "style": {
+        "show_hook": true,
+        "trim_silence": false
+      },
+      "note": "2026-12-10: was 43.0, which opened on the source question card (black, cropped text). Starts at \"Because the architecture...\" now; hook gives context. Silence trim off."
     }
   ]
 }
