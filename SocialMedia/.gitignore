@@ -1,0 +1,27 @@
+# Local Python venv for make_short.py (mlx-whisper, opencv)
+editing/.venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Big media: source downloads, rendered shorts and music stay local
+architects/*/source/*
+!architects/*/source/.gitkeep
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.m4a
+*.mp3
+*.mpeg
+*.wav
+*.aac
+*.flac
+*.ogg
+*.vtt
+*.srt
+
+.DS_Store
+__pycache__/
