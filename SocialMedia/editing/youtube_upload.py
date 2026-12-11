@@ -12,12 +12,13 @@ Commands (run from SocialMedia/editing with .venv/bin/python):
         uploaded today (so a catch-up run after sleep never posts twice).
   youtube_upload.py status <video_id>         prints privacy / upload / processing status
 
-Order: round-robin across architects (1st short of each architect, then 2nd, ...),
-in the order the architects first appear in schedule.md.
+Order: random pick among cleared drafts, never the same architect twice in a row
+(unless only one architect is left).
 """
 import argparse
 import datetime as dt
 import json
+import random
 import re
 import sys
 from pathlib import Path
@@ -71,14 +72,19 @@ def rows():
 
 
 def next_row():
+    """A random cleared draft, avoiding the architect of the last upload when possible."""
     pending = [(i, c) for i, c in rows() if c[YT] == "draft" and c[COLS.index("Rights")].startswith("cleared")]
-    order, rank = [], {}
-    for i, c in pending:
-        arch = c[1]
-        order.append((rank.get(arch, 0), [r[1][1] for r in pending].index(arch), i, c))
-        rank[arch] = rank.get(arch, 0) + 1
-    order.sort()
-    return (order[0][2], order[0][3]) if order else (None, None)
+    if not pending:
+        return None, None
+    last = LOG.read_text().split() if LOG.exists() else []
+    last_arch = last[-1].split("/")[1] if last and last[-1].startswith("architects/") else None
+    others = [p for p in pending if c_arch(p[1]) != last_arch]
+    return random.choice(others or pending)
+
+
+def c_arch(cells):
+    """architect folder slug from the Clip file cell, e.g. 'shigeru-ban'."""
+    return cells[COLS.index("Clip file")].strip("`").split("/")[1]
 
 
 def uploaded_today():
