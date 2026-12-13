@@ -59,7 +59,7 @@ How Claude picks:
   "credit": "Renzo Piano at TED",
   "out_dir": "shorts",
   "prefix": "",
-  "style": {"captions": "highlight", "trim_silence": true, "zoom": true},
+  "style": {"captions": "highlight", "zoom": true},
   "clips": [
     {
       "id": "poet-humanist-builder",
@@ -83,7 +83,7 @@ How Claude picks:
 | Key | Default | Options |
 |---|---|---|
 | `captions` | `highlight` | `highlight` (spoken word coloured), `pop` (spoken word coloured and pops in at 116%) |
-| `trim_silence` | `true` | cut pauses longer than 0.55 s down to ~0.2 s |
+| `trim_silence` | `false` | cut pauses longer than 0.55 s down to ~0.2 s (off by default: the cuts sounded like jumps) |
 | `zoom` | `true` | hard 1.0x/1.08x zoom cuts every 3.5 to 7 s plus eased punch-ins to 1.12x (face shots only) |
 | `show_hook` | `false` | hook title in an orange box for the first 2.8 s, placed above or below the face |
 | `show_credit` | `false` | small credit line at the bottom |

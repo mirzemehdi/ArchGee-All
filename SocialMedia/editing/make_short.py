@@ -63,7 +63,7 @@ PUNCH_MIN_GAP = 8.0
 # Default look = the reference: captions only, no extra text on screen.
 # show_hook / show_credit / progress / template are opt-in.
 DEFAULT_STYLE = {"template": "clean", "captions": "highlight", "progress": False,
-                 "show_hook": False, "show_credit": False, "trim_silence": True, "zoom": True}
+                 "show_hook": False, "show_credit": False, "trim_silence": False, "zoom": True}
 
 
 # --------------------------------------------------------------------------- utils
@@ -553,12 +553,49 @@ def pick_hook_y(shots, src_h, fg_y):
 
 # -------------------------------------------------------------------------- render
 
+LEAD_IN = 0.25  # air before the first word
+VOICE_LUFS = -14
+
+
+def clean_start(start, words_all):
+    """Move a clip start into the pause before its first word.
+
+    Hand-picked starts often sit right on the tail of the previous word or inside a word,
+    so the short opened with a clipped sound. A word the cut lands in is skipped if it ends
+    a sentence, otherwise it is kept whole."""
+    i = next((k for k, w in enumerate(words_all) if w["end"] > start + 0.05), None)
+    if i is None:
+        return start
+    w = words_all[i]
+    if w["start"] < start - 0.02 and ends_sentence(w["w"]) and i + 1 < len(words_all):
+        i += 1
+    first = words_all[i]
+    f_start = max(first["start"], first["end"] - 0.6)   # Whisper can stretch a word over a pause
+    prev_end = words_all[i - 1]["end"] if i > 0 else 0.0
+    if f_start - prev_end >= 2 * LEAD_IN:
+        return f_start - LEAD_IN
+    return (prev_end + f_start) / 2
+
+
+def voice_level(video, start, end):
+    """One fixed gain to -14 LUFS, then a gentle peak limiter.
+
+    Replaces single-pass loudnorm, which pushed already-hot sources into clipping
+    (audible crackle on the loud first words of a clip)."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-ss", f"{start:.3f}", "-to", f"{end:.3f}", "-i", str(video),
+                        "-vn", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True)
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
+    gain = max(-20.0, min(20.0, VOICE_LUFS - float(m[-1]))) if m else 0.0
+    return f"volume={gain:.2f}dB,alimiter=limit=0.84:attack=2:release=80:level=0"
+
+
 def render_clip(video, clip, words_all, credit, style, out_path, keep_ass=False):
     import cv2
     import numpy as np
 
     src_w, src_h, src_fps = probe(video)
     start, end = to_seconds(clip["start"]), to_seconds(clip["end"])
+    start = clean_start(start, words_all)
     dur = end - start
     print(f"[{clip.get('id', out_path.stem)}] {clock(start)}-{clock(end)} ({dur:.1f}s): analysing faces...")
 
@@ -604,11 +641,12 @@ def render_clip(video, clip, words_all, credit, style, out_path, keep_ass=False)
     ass.write_text(build_ass(words_out, out_dur, clip.get("hook", ""), credit, style, hook_y),
                    encoding="utf-8")
 
+    voice_chain = voice_level(video, start, end)
     alabels = []
     afilters = []
     for i, (a, b) in enumerate(segs):
         afilters.append(f"[1:a]atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS,"
-                        f"afade=t=in:d=0.012,afade=t=out:st={max(0, b - a - 0.015):.3f}:d=0.015[a{i}]")
+                        f"afade=t=in:d={0.06 if i == 0 else 0.012},afade=t=out:st={max(0, b - a - 0.015):.3f}:d=0.015[a{i}]")
         alabels.append(f"[a{i}]")
     music_in = []
     song = music_path(style.get("music"))
@@ -622,7 +660,7 @@ def render_clip(video, clip, words_all, credit, style, out_path, keep_ass=False)
         loop_samples = max(48000, int((len(moments) / 10 - m_start) * 48000))
         fade_out = min(2.0, out_dur / 3)
         afilters.append("".join(alabels) + f"concat=n={len(segs)}:v=0:a=1,"
-                        "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[voice]")
+                        f"aresample=48000,{voice_chain}[voice]")
         afilters.append(f"[2:a]aresample=48000,atrim=start={m_start:.3f},asetpts=PTS-STARTPTS,"
                         f"aloop=loop=-1:size={loop_samples},atrim=0:{out_dur:.3f},asetpts=PTS-STARTPTS,volume={lufs - song_i:.2f}dB,"
                         f"afade=t=in:d=0.25,afade=t=out:st={out_dur - fade_out:.3f}:d={fade_out:.3f}[bed]")
@@ -631,7 +669,7 @@ def render_clip(video, clip, words_all, credit, style, out_path, keep_ass=False)
         print(f"   music: {song.name} from {m_start:.1f}s at {lufs} LUFS")
     else:
         afilters.append("".join(alabels) + f"concat=n={len(segs)}:v=0:a=1,"
-                        "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
+                        f"aresample=48000,{voice_chain}[a]")
 
     enc = subprocess.Popen([
         "ffmpeg", "-y", "-v", "error",

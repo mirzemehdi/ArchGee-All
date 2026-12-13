@@ -6,7 +6,6 @@
   "note": "CC BY source, see SOURCES.md. No music: no track in songs/ is cleared yet. Scores 0-10.",
   "style": {
     "captions": "highlight",
-    "trim_silence": true,
     "zoom": true
   },
   "clips": [
@@ -28,8 +27,7 @@
         "shareability": 9
       },
       "style": {
-        "show_hook": true,
-        "trim_silence": false
+        "show_hook": true
       },
       "note": "2026-12-10: was 177.7, which opened on the source question card (black screen, cropped text). Starts at \"Many different countries\" now; hook on screen gives the context. Silence trim off."
     },
@@ -69,8 +67,7 @@
         "shareability": 7
       },
       "style": {
-        "show_hook": true,
-        "trim_silence": false
+        "show_hook": true
       },
       "note": "2026-12-10: was 43.0, which opened on the source question card (black, cropped text). Starts at \"Because the architecture...\" now; hook gives context. Silence trim off."
     }

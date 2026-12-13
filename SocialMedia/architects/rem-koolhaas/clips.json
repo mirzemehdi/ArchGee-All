@@ -6,7 +6,6 @@
   "note": "CC BY source, see SOURCES.md. No music: no track in songs/ is cleared yet. Scores 0-10.",
   "style": {
     "captions": "highlight",
-    "trim_silence": true,
     "zoom": true
   },
   "clips": [
@@ -64,9 +63,6 @@
         "shareability": 8
       },
       "layout": "blur",
-      "style": {
-        "trim_silence": false
-      },
       "note": "2026-12-10: face crop drifted onto a dark wall at 2.8-4.8s and missed the plaster model. Full-frame (blur) layout keeps the model in view. Silence trim off."
     }
   ]

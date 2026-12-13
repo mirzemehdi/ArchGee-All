@@ -6,7 +6,6 @@
   "note": "CC BY source, see SOURCES.md. No music: no track in songs/ is cleared yet. Scores 0-10.",
   "style": {
     "captions": "highlight",
-    "trim_silence": true,
     "zoom": true
   },
   "clips": [

@@ -6,13 +6,12 @@
   "note": "CC BY source, see SOURCES.md. No music: no track in songs/ is cleared yet. Scores 0-10.",
   "style": {
     "captions": "highlight",
-    "trim_silence": true,
     "zoom": true
   },
   "clips": [
     {
       "id": "ski-slope-power-plant",
-      "start": 886.2,
+      "start": 885.5,
       "end": 924.4,
       "hook": "Denmark has no mountains, so BIG built one",
       "caption": "No mountains in Denmark, plenty of trash. So Bjarke Ingels put a ski slope on a power plant. Would you ski on a waste-to-energy plant?\n\nArchitecture and design jobs: archgee.com\n\nSource: \"Urban Age Electric City: Bjarke Ingels\" by LSE Cities (Urban Age), youtube.com/watch?v=eFCf9CwUOxs, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Cropped and captioned.\n\n#architecture #architect #bjarkeingels",
