@@ -158,6 +158,22 @@ def cmd_next(a):
         f.write(f"{dt.date.today().isoformat()} {vid} {privacy} {clip.relative_to(ROOT)}\n")
 
 
+def meta_caption(caption):
+    """Instagram/Facebook caption: the text only, then a one-line CC BY credit
+    (no hashtags, no site link, no long source line). The credit is required by the licence."""
+    keep, credit = [], None
+    for p in re.split(r"\n\s*\n", caption.strip()):
+        p = p.strip()
+        if p.startswith("Source:"):
+            m = re.search(r'" by (.+?), .*?(CC BY[\w\-]* \d\.\d)', p)
+            credit = m and f"Video: {m.group(1)} ({m.group(2)})"
+        elif p and not p.startswith("#") and not p.startswith("Architecture and design jobs"):
+            keep.append(p)
+    if not credit:
+        sys.exit("caption has no parseable Source: line; a CC BY credit is required")
+    return "\n\n".join(keep + [credit])
+
+
 def cmd_push_draft(a, meta=False):
     import os
     import requests
@@ -186,7 +202,8 @@ def cmd_push_draft(a, meta=False):
             r = requests.post(f"{base}/api/social/drafts",
                               headers={"Authorization": f"Bearer {DRAFTS_TOKEN.read_text().strip()}",
                                        "Accept": "application/json"},
-                              data={"title": body["snippet"]["title"], "body": body["snippet"]["description"],
+                              data={"title": body["snippet"]["title"],
+                                    "body": meta_caption(body["snippet"]["description"]) if meta else body["snippet"]["description"],
                                     "external_ref": ref,
                                     "platforms[]": ["instagram", "facebook"] if meta else ["youtube"]},
                               files={"video": (clip.name, f, "video/mp4")}, timeout=600)
