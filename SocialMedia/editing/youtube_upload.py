@@ -11,6 +11,13 @@ Commands (run from SocialMedia/editing with .venv/bin/python):
         `posted YYYY-MM-DD <url>` into that column. Skips if one was already
         uploaded today (so a catch-up run after sleep never posts twice).
   youtube_upload.py status <video_id>         prints privacy / upload / processing status
+  youtube_upload.py push-draft [--all] [--dry-run]
+        sends the next cleared draft (or all of them) to the ArchGee admin as a
+        YouTube draft post (POST /api/social/drafts). Approve and schedule it in
+        admin -> Social Media -> Posts; the server uploads it. The row's YouTube
+        column becomes `admin #<post id>`. Token: ~/.config/archgee/social_drafts_token
+        (from `php artisan social:create-drafts-token`), base URL from ARCHGEE_URL
+        (default https://archgee.com).
 
 Order: random pick among cleared drafts, never the same architect twice in a row
 (unless only one architect is left).
@@ -29,6 +36,7 @@ CONF = Path.home() / ".config" / "archgee"
 CLIENT = CONF / "youtube_client_secret.json"
 TOKEN = CONF / "youtube_token.json"
 LOG = CONF / "youtube_uploads.log"
+DRAFTS_TOKEN = CONF / "social_drafts_token"
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
           "https://www.googleapis.com/auth/youtube.readonly"]
 COLS = ["#", "Architect", "Source", "Clip file", "Length", "Hook", "Caption", "Song",
@@ -146,6 +154,47 @@ def cmd_next(a):
         f.write(f"{dt.date.today().isoformat()} {vid} {privacy} {clip.relative_to(ROOT)}\n")
 
 
+def cmd_push_draft(a):
+    import os
+    import requests
+    base = os.environ.get("ARCHGEE_URL", "https://archgee.com").rstrip("/")
+    if not DRAFTS_TOKEN.exists() and not a.dry_run:
+        sys.exit(f"missing {DRAFTS_TOKEN} (run php artisan social:create-drafts-token on the server)")
+    pushed_arch = None
+    while True:
+        pending = [(i, c) for i, c in rows() if c[YT] == "draft" and c[COLS.index("Rights")].startswith("cleared")]
+        if not pending:
+            print("no draft shorts left in schedule.md")
+            return
+        others = [p for p in pending if c_arch(p[1]) != pushed_arch]
+        line_no, cells = random.choice(others or pending)
+        clip, body = metadata(cells)
+        if not clip.exists():
+            sys.exit(f"missing file: {clip}")
+        ref = str(clip.relative_to(ROOT))
+        print(f"row {cells[0]}: {ref}\ntitle: {body['snippet']['title']}")
+        if a.dry_run:
+            return
+        with clip.open("rb") as f:
+            r = requests.post(f"{base}/api/social/drafts",
+                              headers={"Authorization": f"Bearer {DRAFTS_TOKEN.read_text().strip()}",
+                                       "Accept": "application/json"},
+                              data={"title": body["snippet"]["title"], "body": body["snippet"]["description"],
+                                    "external_ref": ref},
+                              files={"video": (clip.name, f, "video/mp4")}, timeout=600)
+        if r.status_code not in (200, 201):
+            sys.exit(f"admin returned {r.status_code}: {r.text[:300]}")
+        post = r.json()
+        print(f"admin draft #{post['id']} {post.get('admin_url', '')}")
+        lines = SCHEDULE.read_text(encoding="utf-8").split("\n")
+        cells[YT] = f"admin #{post['id']}"
+        lines[line_no] = "| " + " | ".join(cells) + " |"
+        SCHEDULE.write_text("\n".join(lines), encoding="utf-8")
+        pushed_arch = c_arch(cells)
+        if not a.all:
+            return
+
+
 def cmd_status(a):
     r = service().videos().list(part="status,processingDetails", id=a.video_id).execute()
     print(json.dumps(r.get("items", []), indent=1))
@@ -160,6 +209,9 @@ def main():
     n.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
     n.add_argument("--dry-run", action="store_true")
     n.add_argument("--force", action="store_true", help="ignore the one-per-day guard")
+    d = sub.add_parser("push-draft")
+    d.add_argument("--all", action="store_true", help="push every cleared draft, not just one")
+    d.add_argument("--dry-run", action="store_true")
     s = sub.add_parser("status")
     s.add_argument("video_id")
     a = p.parse_args()
@@ -170,6 +222,8 @@ def main():
             print(f"signed in to channel: {c['snippet']['title']} ({c['snippet'].get('customUrl', '')})")
     elif a.cmd == "next":
         cmd_next(a)
+    elif a.cmd == "push-draft":
+        cmd_push_draft(a)
     else:
         cmd_status(a)
 
