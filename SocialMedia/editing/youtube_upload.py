@@ -18,6 +18,10 @@ Commands (run from SocialMedia/editing with .venv/bin/python):
         column becomes `admin #<post id>`. Token: ~/.config/archgee/social_drafts_token
         (from `php artisan social:create-drafts-token`), base URL from ARCHGEE_URL
         (default https://archgee.com).
+  youtube_upload.py push-meta [--all] [--dry-run]
+        same, but sends the music version (<id>-music.mp4) as Instagram + Facebook
+        Reel drafts. The server schedules each at the same time as its YouTube
+        twin (social:mirror-schedule). Marks the Instagram column `admin #<id>`.
 
 Order: random pick among cleared drafts, never the same architect twice in a row
 (unless only one architect is left).
@@ -154,21 +158,24 @@ def cmd_next(a):
         f.write(f"{dt.date.today().isoformat()} {vid} {privacy} {clip.relative_to(ROOT)}\n")
 
 
-def cmd_push_draft(a):
+def cmd_push_draft(a, meta=False):
     import os
     import requests
     base = os.environ.get("ARCHGEE_URL", "https://archgee.com").rstrip("/")
+    col = COLS.index("Instagram") if meta else YT
     if not DRAFTS_TOKEN.exists() and not a.dry_run:
         sys.exit(f"missing {DRAFTS_TOKEN} (run php artisan social:create-drafts-token on the server)")
     pushed_arch = None
     while True:
-        pending = [(i, c) for i, c in rows() if c[YT] == "draft" and c[COLS.index("Rights")].startswith("cleared")]
+        pending = [(i, c) for i, c in rows() if c[col] == "draft" and c[COLS.index("Rights")].startswith("cleared")]
         if not pending:
             print("no draft shorts left in schedule.md")
             return
         others = [p for p in pending if c_arch(p[1]) != pushed_arch]
         line_no, cells = random.choice(others or pending)
         clip, body = metadata(cells)
+        if meta:
+            clip = clip.with_name(clip.stem + "-music.mp4")
         if not clip.exists():
             sys.exit(f"missing file: {clip}")
         ref = str(clip.relative_to(ROOT))
@@ -180,14 +187,17 @@ def cmd_push_draft(a):
                               headers={"Authorization": f"Bearer {DRAFTS_TOKEN.read_text().strip()}",
                                        "Accept": "application/json"},
                               data={"title": body["snippet"]["title"], "body": body["snippet"]["description"],
-                                    "external_ref": ref},
+                                    "external_ref": ref,
+                                    "platforms[]": ["instagram", "facebook"] if meta else ["youtube"]},
                               files={"video": (clip.name, f, "video/mp4")}, timeout=600)
         if r.status_code not in (200, 201):
             sys.exit(f"admin returned {r.status_code}: {r.text[:300]}")
-        post = r.json()
-        print(f"admin draft #{post['id']} {post.get('admin_url', '')}")
+        res = r.json()
+        posts = res.get("posts", [res])
+        for post in posts:
+            print(f"admin draft #{post['id']} {post.get('platform', '')} {post['status']} {post.get('admin_url', '')}")
         lines = SCHEDULE.read_text(encoding="utf-8").split("\n")
-        cells[YT] = f"admin #{post['id']}"
+        cells[col] = "admin " + ",".join(f"#{p['id']}" for p in posts)
         lines[line_no] = "| " + " | ".join(cells) + " |"
         SCHEDULE.write_text("\n".join(lines), encoding="utf-8")
         pushed_arch = c_arch(cells)
@@ -212,6 +222,9 @@ def main():
     d = sub.add_parser("push-draft")
     d.add_argument("--all", action="store_true", help="push every cleared draft, not just one")
     d.add_argument("--dry-run", action="store_true")
+    m = sub.add_parser("push-meta")
+    m.add_argument("--all", action="store_true", help="push every cleared short, not just one")
+    m.add_argument("--dry-run", action="store_true")
     s = sub.add_parser("status")
     s.add_argument("video_id")
     a = p.parse_args()
@@ -224,6 +237,8 @@ def main():
         cmd_next(a)
     elif a.cmd == "push-draft":
         cmd_push_draft(a)
+    elif a.cmd == "push-meta":
+        cmd_push_draft(a, meta=True)
     else:
         cmd_status(a)
 
